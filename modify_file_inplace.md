@@ -11,7 +11,7 @@ Parameter one is self explanatory.
 
 Parameter two: this must be a function that takes only one parameter, the string, and outputs a string of the same size (a stream cipher)
 
-Parameter three: because it's a stream cipher, the block size is mostly about speed and efficiency. It has a default value, so leaving it out is probably best.
+Parameter three: because it's a stream cipher, the block size is mostly irrelevant and only needed for speed and efficiency. It has a default value, so leaving it out is probably best.
 
 ### Why is it this way?
 
@@ -26,7 +26,9 @@ Writing over the file where it lives solves all these problems but imposes a few
 - the algorithm must be a stream cipher with no padding, returning the same length cipher text
 - the stream cipher must not include any AEAD or authication tags, hashing, or other data. (So no GCM)
 
-For these reasons, I recommend CTR mode. It is a nice, well respected, unauthenticated stream cipher mode. 
+For these reasons, I recommend and use CTR mode. It is a nice, well respected, unauthenticated stream cipher mode. 
 But you could use any other stream cipher like OTP, substitution ciphers, Caesar, etc.
 
 Any underlying algorithm would be acceptable with CTR mode, but I chose AES because it is well supported and very secure.
+
+The algorithm you choose is not specified in this function, but is passed in the second parameter.
