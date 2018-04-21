@@ -1,0 +1,5 @@
+### This page describes the discover algorithm and the design choices associated.
+
+The discover algorithm has several ways it could have been written, and several forks have change it to meet their needs. This only describes the algorithm as written on the master branch of the main project.
+
+Discover will take a start path and return a generator. This generator will recursively yield every file in that start path and any sub folders. Only files who's file extension are in the extension list will be yielded. Comment out extensions or add more as nessesary to cover all desired files. This is less applicable to Linux, as having no file extension is not uncommon. In this case, an option to yield ALL files regardless of extension may be available in the future. For the meantime, if you need this, simply comment out the if statement checking the extension list, and fix the tabbing.
